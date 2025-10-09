@@ -25,7 +25,18 @@
             white-space: nowrap;
             /* Prevent line break */
         }
+
+        .input-area {
+            margin-bottom: 24px;
+        }
+        input[type = "button"]:hover{
+            background-color: #ffffff;
+            border-color: #007bff;
+        }
+    
+
     </style>
+
 </head>
 
 <body>
@@ -50,6 +61,56 @@
 
     <h2>Your solution for exercise</h2>
 
+    <!--Input-->
+    <div class = "input-area">
+        <input id = "txtFirstname" type = "text" placeholder = "Enter first name"/>
+        <input id = "txtLastname" type = "text" placeholder = "Enter last name"/>
+        <input id = "btnAdd" type = "button" value = "Add" onclick = "add();"/>
+        <input id = "btnResetInput" type = "button" value = "Reset Input" onclick = "resetInputs();"/>
+        <input id = "btnResetTable" type = "button" value = "Reset Table" onclick = "resetTable();"/>
+    </div>
+    <!-- Table -->
+    <table id = "Table">
+        <thead>
+            <tr>
+                <th>First name </th>
+                <th>Last name</th>
+            </tr>
+        </thead>
+        <tbody> 
+            <!-- แถวข้อมูล cell ต่างๆ ที่ถูก input เข้ามาจะอยู่ตรงนี้-->
+        </tbody>
+    </table>
+
+    <script>
+        // ลบค่าตรงช่อง user input ทั้งหมดออก
+        function resetInputs(){
+            document.getElementById("txtFirstname").value = "";
+            document.getElementById("txtLastname").value = "";
+        }
+        // เพิ่มค่าที่ user input เข้ามาลงตาราง Table ตรงส่วน <tbody>
+        function add(){
+            let firstname = document.getElementById("txtFirstname").value;
+            let lastname = document.getElementById("txtLastname").value;
+            // get tag table --> เข้าไปใน tag tbody --> เลือก Tag tbody ในตารางเท่านั้น
+            let tag_tbody = document.getElementById("Table").getElementsByTagName("tbody")[0];
+
+            let new_rows = tag_tbody.insertRow();
+
+            let cell0 = new_rows.insertCell(0);
+            let cell1 = new_rows.insertCell(1);
+
+            cell0.textContent = firstname;
+            cell1.textContent = lastname;
+
+            resetInputs();
+        }
+        function resetTable(){
+            let tag_tbody = document.getElementById("Table").getElementsByTagName("tbody")[0];
+            tag_tbody.innerHTML = ""; // delete all in tag tbody
+        }
+       
+    </script>
 </body>
 
 </html>
